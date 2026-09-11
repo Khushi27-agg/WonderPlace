@@ -1,0 +1,64 @@
+<nav
+  class="navbar navbar-expand-md bg-white shadow-sm border-bottom sticky-top"
+>
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" href="/"
+      ><i class="fa-regular fa-compass"></i>WonderPlace
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="search-container">
+      <form class="d-flex" role="search">
+        <input
+          class="form-control"
+          type="search"
+          placeholder="Search destinations..."
+          aria-label="Search"
+        />
+
+        <button
+          class="search-btn"
+          type="submit"
+        >
+          Search
+        </button>
+      </form>
+    </div>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item">
+          <a class="nav-link custom-link" href="/listings"> Explore </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link custom-link" href="/listings/new"> Add Place </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link custom-link" href="/about"> About </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="navbar-nav ms-auto">
+      <% if (currentUser) { %>
+        <a class="nav-link auth-link logout" href="/logout">Logout</a>
+      <% } else { %>
+        <a class="nav-link auth-link signup" href="/signup">Sign Up</a>
+        <a class="nav-link auth-link login" href="/login">Login</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

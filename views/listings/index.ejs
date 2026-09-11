@@ -1,0 +1,422 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  /* ================= FILTER WRAPPER ================= */
+
+  .filter-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 20px;
+    gap: 25px;
+  }
+
+
+  /* ================= FILTERS ================= */
+
+  .filters {
+    display: flex;
+    flex-wrap: nowrap;
+    flex: 1;
+    min-width: 0;
+    padding: 0 1.5rem;
+    gap: 25px;
+    opacity: 0.8;
+    cursor: pointer;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filters p {
+    margin-right: 1rem;
+  }
+
+
+  /* ================= FILTER ICON ================= */
+
+  .filter-icon {
+    text-align: center;
+    opacity: 0.75;
+    flex-shrink: 0;
+    min-width: 60px;
+  }
+
+  .filters:hover {
+    opacity: 1;
+  }
+
+  .filter-icon:hover {
+    opacity: 1;
+  }
+
+  .filter-icon.active {
+    opacity: 1;
+    font-weight: 600;
+  }
+
+
+  /* ================= TOGGLE ================= */
+
+  .toggle {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: white;
+  }
+
+  .toggle .form-check {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toggle .form-check-input {
+    width: 40px;
+    height: 22px;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .toggle .form-check-input:checked {
+    background-color: #fe424d;
+    border-color: #fe424d;
+  }
+
+  .toggle .form-check-label {
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+
+  /* ================= MOBILE ================= */
+
+  @media (max-width: 768px) {
+
+    .filter-wrapper {
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .filters {
+      gap: 18px;
+      padding: 0 0.5rem;
+    }
+
+    .toggle {
+      padding: 8px 10px;
+    }
+
+    .toggle .form-check-label {
+      display: none;
+    }
+
+    .toggle .form-check-input {
+      width: 38px;
+      height: 21px;
+    }
+  }
+</style>
+
+
+<body>
+
+  <div class="container mt-4">
+
+
+    <!-- ================= FILTER SECTION ================= -->
+
+    <div class="filter-wrapper">
+
+      <div class="filters">
+
+        <!-- Trending -->
+
+        <div class="filter-icon" data-filter="Trending" role="button" tabindex="0">
+          <i class="fa-solid fa-fire"></i>
+          <p>Trending</p>
+        </div>
+
+
+        <!-- Top Rated -->
+
+        <div class="filter-icon" data-filter="Top Rated" role="button" tabindex="0">
+          <i class="fa-solid fa-star"></i>
+          <p>Top Rated</p>
+        </div>
+
+
+        <!-- Rooms -->
+
+        <div class="filter-icon" data-filter="Rooms" role="button" tabindex="0">
+          <i class="fa-solid fa-bed"></i>
+          <p>Rooms</p>
+        </div>
+
+
+        <!-- Holiday -->
+
+        <div class="filter-icon" data-filter="Holiday" role="button" tabindex="0">
+          <i class="fa-solid fa-mug-hot"></i>
+          <p>Holiday</p>
+        </div>
+
+
+        <!-- Arctic -->
+
+        <div class="filter-icon" data-filter="Arctic" role="button" tabindex="0">
+          <i class="fa-solid fa-igloo"></i>
+          <p>Arctic</p>
+        </div>
+
+
+        <!-- OMG -->
+
+        <div class="filter-icon" data-filter="OMG" role="button" tabindex="0">
+          <i class="fa-solid fa-champagne-glasses"></i>
+          <p>OMG!</p>
+        </div>
+
+
+        <!-- Surfing -->
+
+        <div class="filter-icon" data-filter="Surfing" role="button" tabindex="0">
+          <i class="fa-solid fa-house-tsunami"></i>
+          <p>Surfing</p>
+        </div>
+
+
+        <!-- Beach -->
+
+        <div class="filter-icon" data-filter="Beach" role="button" tabindex="0">
+          <i class="fa-solid fa-umbrella-beach"></i>
+          <p>Beach</p>
+        </div>
+
+
+        <!-- Castle -->
+
+        <div class="filter-icon" data-filter="Castle" role="button" tabindex="0">
+          <i class="fa-brands fa-fort-awesome"></i>
+          <p>Castle</p>
+        </div>
+
+
+        <!-- Lakefront -->
+
+        <div class="filter-icon" data-filter="Lakefront" role="button" tabindex="0">
+          <i class="fa-solid fa-water"></i>
+          <p>Lakefront</p>
+        </div>
+
+
+        <!-- Mountain -->
+
+        <div class="filter-icon" data-filter="Mountain" role="button" tabindex="0">
+          <i class="fa-solid fa-mountain-city"></i>
+          <p>Mountain</p>
+        </div>
+
+
+        <!-- City -->
+
+        <div class="filter-icon" data-filter="City" role="button" tabindex="0">
+          <i class="fa-solid fa-city"></i>
+          <p>City</p>
+        </div>
+
+
+        <!-- Nature -->
+
+        <div class="filter-icon" data-filter="Nature" role="button" tabindex="0">
+          <i class="fa-solid fa-tree"></i>
+          <p>Nature</p>
+        </div>
+
+
+        <!-- Camping -->
+
+        <div class="filter-icon" data-filter="Camping" role="button" tabindex="0">
+          <i class="fa-solid fa-campground"></i>
+          <p>Camping</p>
+        </div>
+
+      </div>
+
+
+      <!-- ================= PRICE TOGGLE ================= -->
+
+      <div class="form-check form-switch toggle">
+
+        <input
+          class="form-check-input"
+          type="checkbox"
+          role="switch"
+          id="switchCheckDefault"
+        >
+
+        <label
+          class="form-check-label"
+          for="switchCheckDefault"
+        >
+          Show prices after taxes
+        </label>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= LISTINGS ================= -->
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+
+      <% for (let listing of allListings) { %>
+
+        <div class="col" data-listing-filter="<%= listing.filter %>">
+
+          <a
+            href="/listings/<%= listing._id %>"
+            class="listing-card text-decoration-none"
+          >
+
+            <div class="card h-100 border-0">
+
+
+              <!-- IMAGE -->
+
+              <div class="listing-image-container">
+
+                <img
+                  src="<%= listing.image.url %>"
+                  alt="<%= listing.title %>"
+                  class="card-img-top listing-image"
+                />
+
+
+                <!-- OVERLAY -->
+
+                <div class="listing-overlay">
+
+                  <div class="overlay-content">
+
+                    <h2>
+                      <%= listing.title %>
+                    </h2>
+
+                    <p>
+                      <%= listing.filter %>,
+                      <%= listing.location %>,
+                      <%= listing.country %>
+                    </p>
+
+                    <p class="price">
+                      ₹<span class="listing-price" data-price="<%= listing.price %>">
+                        <%= listing.price %>
+                      </span>
+                      / night
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- CARD BODY -->
+
+              <div class="card-body px-2">
+
+                <h5 class="card-title text-dark">
+                  <%= listing.title %>
+                </h5>
+
+                <p class="card-text text-muted">
+                  <%= listing.description %>
+                </p>
+
+              </div>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+</body>
+
+<script>
+  const filterButtons = document.querySelectorAll("[data-filter]");
+  const listingCards = document.querySelectorAll("[data-listing-filter]");
+  let activeFilter = null;
+
+  const applyFilter = (filter) => {
+    activeFilter = activeFilter === filter ? null : filter;
+
+    filterButtons.forEach((button) => {
+      button.classList.toggle("active", button.dataset.filter === activeFilter);
+    });
+
+    listingCards.forEach((card) => {
+      card.hidden = activeFilter !== null && card.dataset.listingFilter !== activeFilter;
+    });
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => applyFilter(button.dataset.filter));
+    button.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        applyFilter(button.dataset.filter);
+      }
+    });
+  });
+
+  const taxToggle = document.getElementById("switchCheckDefault");
+
+  taxToggle.addEventListener("change", function () {
+
+    const prices = document.querySelectorAll(".listing-price");
+
+    prices.forEach((priceElement) => {
+
+      const originalPrice =
+        Number(priceElement.dataset.price);
+
+      if (this.checked) {
+
+        // 18% tax
+        const priceWithTax =
+          originalPrice * 1.18;
+
+        priceElement.textContent =
+          Math.round(priceWithTax);
+
+      } else {
+
+        // Original price
+        priceElement.textContent =
+          originalPrice;
+
+      }
+
+    });
+
+  });
+</script>

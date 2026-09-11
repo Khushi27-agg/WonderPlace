@@ -1,0 +1,132 @@
+<% layout("/layouts/boilerplate") %>
+
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h2>Edit Listing</h2>
+      <br />
+
+      <form action="/listings/<%= listing._id %>?_method=PATCH" method="POST" enctype="multipart/form-data">
+
+        <div>
+          <label for="title" class="form-label">Title:</label>
+          <input
+            type="text"
+            name="listing[title]"
+            id="title"
+            value="<%= listing.title %>"
+            class="form-control"
+          />
+        </div>
+
+        <br />
+
+        <div>
+          <label for="description" class="form-label">Description:</label>
+          <textarea
+            name="listing[description]"
+            id="description"
+            class="form-control"
+          ><%= listing.description %></textarea>
+        </div>
+
+        <br />
+
+        <div>
+          <label class="form-label">Current Image:</label>
+          <br />
+
+          <% if (listing.image && listing.image.url) { %>
+            <img
+              src="<%= listing.image.url %>"
+              alt="Listing Image"
+              style="width: 200px; height: 130px; object-fit: cover;"
+            />
+          <% } %>
+        </div>
+
+        <br />
+
+        
+
+        <div>
+          <label for="image" class="form-label">Upload New Image:</label>
+          <input
+            type="file"
+            name="image"
+            id="image"
+            class="form-control"
+          />
+        </div>
+
+        <br />
+
+        <div>
+          <label for="price" class="form-label">Price:</label>
+          <input
+            type="number"
+            name="listing[price]"
+            id="price"
+            value="<%= listing.price %>"
+            class="form-control"
+          />
+        </div>
+
+        <br />
+
+        <div>
+          <label for="location" class="form-label">Location:</label>
+          <input
+            type="text"
+            name="listing[location]"
+            id="location"
+            value="<%= listing.location %>"
+            class="form-control"
+          />
+        </div>
+
+        <br />
+
+        <div>
+          <label for="country" class="form-label">Country:</label>
+          <input
+            type="text"
+            name="listing[country]"
+            id="country"
+            value="<%= listing.country %>"
+            class="form-control"
+          />
+        </div>
+
+        <br />
+
+        <div>
+          <label for="filter" class="form-label">Category:</label>
+          <select name="listing[filter]" id="filter" class="form-select" required>
+            <option value="Trending" <%= listing.filter === "Trending" ? "selected" : "" %>>Trending</option>
+            <option value="Top Rated" <%= listing.filter === "Top Rated" ? "selected" : "" %>>Top Rated</option>
+            <option value="Rooms" <%= listing.filter === "Rooms" ? "selected" : "" %>>Rooms</option>
+            <option value="Beach" <%= listing.filter === "Beach" ? "selected" : "" %>>Beach</option>
+            <option value="Mountain" <%= listing.filter === "Mountain" ? "selected" : "" %>>Mountain</option>
+            <option value="Arctic" <%= listing.filter === "Arctic" ? "selected" : "" %>>Arctic</option>
+            <option value="Holiday" <%= listing.filter === "Holiday" ? "selected" : "" %>>Holiday</option>
+            <option value="OMG" <%= listing.filter === "OMG" ? "selected" : "" %>>OMG</option>
+            <option value="Surfing" <%= listing.filter === "Surfing" ? "selected" : "" %>>Surfing</option>
+            <option value="Castle" <%= listing.filter === "Castle" ? "selected" : "" %>>Castle</option>
+            <option value="Lakefront" <%= listing.filter === "Lakefront" ? "selected" : "" %>>Lakefront</option>
+            <option value="City" <%= listing.filter === "City" ? "selected" : "" %>>City</option>
+            <option value="Nature" <%= listing.filter === "Nature" ? "selected" : "" %>>Nature</option>
+            <option value="Camping" <%= listing.filter === "Camping" ? "selected" : "" %>>Camping</option>
+          </select>
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-dark">
+          Update Listing
+        </button>
+
+      </form>
+    </div>
+  </div>
+</body>
